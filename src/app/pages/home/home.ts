@@ -1,18 +1,14 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Product, PRODUCTS } from '../products/products.data';
+import { ProductCard } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink, ProductCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
-  heroBackgroundImage = "url('img/banner1.webp')";
-
-  featuredProducts: Product[] = PRODUCTS.filter((product) =>
-    ['sport-r-series-600', 'adventure-explorer-x'].includes(product.id),
-  );
+  featuredProducts: Product[] = PRODUCTS.filter((product) => product.featured);
 }

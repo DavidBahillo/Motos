@@ -1,30 +1,326 @@
-/* You can add global styles to this file, and also import other style files */
-/* Aseguramos que el HTML y el Body ocupen toda la pantalla sin márgenes raros */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-*{
-  font-family: 'Poppins'
-}
-html,
+/* ==========================================================================
+   Carrión Motor — sistema de diseño global
+   Vernáculo de carretera castellana: asfalto, hormigón, amarillo de señal.
+   ========================================================================== */
 
+:root {
+  /* Color */
+  --asfalto: #23272b;
+  --asfalto-2: #2f3439;
+  --hormigon: #ecedea;
+  --linea: #d9dbd7;
+  --blanco: #ffffff;
+  --senal: #f2b705;
+  --senal-hover: #ffc929;
+  --rio: #1f5f5b;
+  --gris: #5f656a;
+  --gris-claro: #a9aeb2;
+  --error: #b3261e;
+  --ok: #1f5f5b;
+
+  /* Tipografía */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+
+  /* Escala 1.25 */
+  --t-xs: 0.875rem;  /* 14 */
+  --t-s: 1rem;       /* 16 */
+  --t-m: 1.25rem;    /* 20 */
+  --t-l: 1.5625rem;  /* 25 */
+  --t-xl: 1.9375rem; /* 31 */
+  --t-2xl: 2.4375rem;/* 39 */
+  --t-3xl: 3.8125rem;/* 61 */
+
+  /* Espaciado y forma */
+  --gap: 1.5rem;
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+  --radius-s: 2px;
+  --radius: 4px;
+  --radius-card: 6px;
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
-
+  min-height: 100%;
 }
 
-/* El contenedor principal de Angular se vuelve un contenedor Flex vertical */
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-s);
+  line-height: 1.6;
+  color: var(--asfalto);
+  background: var(--hormigon);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  letter-spacing: 0.005em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--rio);
+}
+
+:focus-visible {
+  outline: 3px solid var(--senal);
+  outline-offset: 3px;
+}
+
+/* --- Estructura ---------------------------------------------------------- */
 .app-container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Ocupa el 100% del alto de la ventana del navegador */
+  min-height: 100vh;
 }
 
-/* El contenido del medio se estira automáticamente para rellenar el vacío */
 .main-content {
   flex: 1;
 }
 
-img {
+.container {
   width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: var(--section-y) 0;
+}
+
+/* Cabecera de página interior: título a la izquierda y entradilla */
+.page-head {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: 2rem;
+}
+
+.page-head h1 {
+  font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
+  font-weight: 800;
+  margin-bottom: 0.25em;
+}
+
+.page-head p {
+  max-width: 60ch;
+  color: var(--gris);
+  font-size: var(--t-m);
+  margin: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.section-head h2 {
+  font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
+  font-weight: 800;
+  margin: 0;
+}
+
+.section-head p {
+  color: var(--gris);
+  max-width: 52ch;
+  margin: 0.25rem 0 0;
+}
+
+/* --- Botones ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--t-m);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--senal);
+  color: var(--asfalto);
+}
+
+.btn--primary:hover {
+  background: var(--senal-hover);
+}
+
+.btn--dark {
+  background: var(--asfalto);
+  color: var(--blanco);
+}
+
+.btn--dark:hover {
+  background: var(--asfalto-2);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--asfalto);
+  border-color: var(--asfalto);
+}
+
+.btn--ghost:hover {
+  background: var(--asfalto);
+  color: var(--blanco);
+}
+
+/* Variante sobre fondo oscuro */
+.btn--ghost-light {
+  background: transparent;
+  color: var(--blanco);
+  border-color: var(--blanco);
+}
+
+.btn--ghost-light:hover {
+  background: var(--blanco);
+  color: var(--asfalto);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* --- Etiquetas ------------------------------------------------------------ */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-s);
+  background: var(--rio);
+  color: var(--blanco);
+  font-family: var(--font-display);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* --- Imágenes de moto: siempre 3:2, igual que los archivos -> sin recortes */
+.moto-frame {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--linea);
+}
+
+.moto-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Iconos SVG ----------------------------------------------------------- */
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Formularios ---------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: var(--t-xs);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--gris-claro);
+  border-radius: var(--radius);
+  background: var(--blanco);
+  color: var(--asfalto);
+  font: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--senal);
+  outline-offset: 0;
+  border-color: var(--asfalto);
+}
+
+.field .invalid {
+  border-color: var(--error);
+}
+
+.field .error {
+  color: var(--error);
+  font-size: var(--t-xs);
+}
+
+/* --- Accesibilidad --------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

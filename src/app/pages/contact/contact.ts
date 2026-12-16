@@ -37,7 +37,7 @@ export class Contact {
       otros: 'Consulta general',
     };
 
-    const mailSubject = `[Web Motos S.L.] ${subjectMap[subject] ?? 'Consulta'}`;
+    const mailSubject = `[Web Carrión Motor] ${subjectMap[subject] ?? 'Consulta'}`;
     const mailBody = [
       `Nombre: ${name}`,
       `Email: ${email}`,
@@ -46,10 +46,10 @@ export class Contact {
       message,
     ].join('\n');
 
-    const mailtoUrl = `mailto:contacto@motossl.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    const mailtoUrl = `mailto:contacto@carrionmotor.es?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
     window.location.href = mailtoUrl;
-    this.feedbackMessage = 'Se ha abierto tu cliente de correo para terminar el envio.';
+    this.feedbackMessage = 'Se ha abierto tu cliente de correo para terminar el envío.';
     this.contactForm.reset({
       name: '',
       email: '',

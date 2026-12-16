@@ -1,291 +1,201 @@
-/* --- REUTILIZABLE --- */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 2.5rem;
-  color: #1a1a1a;
-  margin-bottom: 10px;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: #666666;
-  margin-bottom: 40px;
-  font-size: 1.1rem;
-}
-
-
-/* --- 1. HERO BANNER (Estilos actualizados) --- */
-.hero-banner {
+/* --- Hero ---------------------------------------------------------------- */
+.hero {
   position: relative;
-  width: 100%;
-  min-height: 85vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  box-sizing: border-box;
-}
-
-.hero-banner .overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.65);
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  color: #ffffff;
-  text-align: center;
-  max-width: 800px;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-}
-
-.hero-content h1 {
-  font-size: 3.2rem;
-  margin-bottom: 1.5rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #ffc107;
-}
-
-.hero-content p {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  margin-bottom: 1.2rem;
-}
-
-.hero-content .thanks {
-  font-weight: 600;
-  font-size: 1.25rem;
-  color: #ffc107;
-  margin-bottom: 2rem;
-}
-
-.btn-hero {
-  display: inline-block;
-  background-color: #ffc107;
-  color: #1a1a1a;
-  text-decoration: none;
-  padding: 14px 30px;
-  font-weight: 700;
-  text-transform: uppercase;
-  border-radius: 30px;
-  transition: transform 0.2s, background-color 0.2s;
-}
-
-.btn-hero:hover {
-  background-color: #ffffff;
-  transform: scale(1.05);
-}
-
-
-/* --- 2. CATEGORÍAS RÁPIDAS --- */
-.categories-section {
-  background-color: #1a1a1a;
-  padding: 40px 0;
-}
-
-.categories-section .container {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.category-card {
-  text-align: center;
-  color: #ffffff;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  min-width: 200px;
-}
-
-.cat-icon {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.category-card h3 {
-  margin: 0 0 10px 0;
-  font-size: 1.2rem;
-}
-
-.category-card a {
-  color: #ffc107;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.category-card a:hover {
-  text-decoration: underline;
-}
-
-
-/* --- 3. PRODUCTOS DESTACADOS --- */
-.featured-products {
-  padding: 80px 0;
-  background-color: #fdfdfd;
-}
-
-/* Reutilizando la Grid que rinde muy bien en responsivo */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-  max-width: 900px; /* Al ser solo 2 destacados, limitamos el ancho para que no se estiren de más */
-  margin: 0 auto;
-}
-
-.product-card {
-  background-color: #ffffff;
-  border-radius: 12px;
+  align-items: flex-end;
+  min-height: min(88vh, 820px);
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  position: relative;
-  transition: transform 0.3s, box-shadow 0.3s;
-  display: flex;
-  flex-direction: column;
+  background: var(--asfalto);
+  color: var(--blanco);
 }
 
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-}
-
-.product-badge {
+.hero__img {
   position: absolute;
-  top: 15px;
-  left: 15px;
-  color: white;
-  padding: 5px 12px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  border-radius: 20px;
-  z-index: 10;
-  text-transform: uppercase;
-}
-
-.product-badge.premium { background-color: #007bff; }
-.product-badge.oferta { background-color: #e1306c; }
-
-.product-image {
-  width: 100%;
-  height: 240px;
-  overflow: hidden;
-}
-
-.product-image img {
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 65%;
 }
 
-.product-info {
-  padding: 25px;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+/* Degradado solo abajo a la izquierda, para leer el texto sin tapar la moto */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(35 39 43 / 0.92) 0%, rgb(35 39 43 / 0.55) 38%, rgb(35 39 43 / 0) 70%);
 }
 
-.product-info h3 { margin: 0 0 10px 0; font-size: 1.4rem; color: #1a1a1a; }
-.product-description { color: #666666; font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; }
-
-.product-footer { display: flex; justify-content: space-between; align-items: center; }
-.product-price { font-size: 1.5rem; font-weight: 700; color: #1a1a1a; }
-
-.btn-details {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  border: none;
-  padding: 10px 20px;
-  font-weight: 600;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: 6rem;
+  padding-bottom: clamp(2.5rem, 7vw, 5rem);
 }
 
-.btn-details:hover { background-color: #ffc107; color: #1a1a1a; }
-
-.view-all-wrapper {
-  text-align: center;
-  margin-top: 50px;
+.hero__title {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3.25rem, 9vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.btn-outline {
-  display: inline-block;
-  padding: 12px 28px;
-  border: 2px solid #1a1a1a;
-  color: #1a1a1a;
+/* Línea discontinua de carretera, la misma del logotipo */
+.hero__road {
+  display: block;
+  width: min(420px, 70%);
+  height: 6px;
+  margin: 1.5rem 0;
+  background: repeating-linear-gradient(90deg, var(--senal) 0 36px, transparent 36px 58px);
+  transform-origin: left;
+  animation: road-in 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero__lead {
+  max-width: 36ch;
+  margin: 0 0 2rem;
+  font-size: var(--t-m);
+  color: var(--hormigon);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes road-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* --- Servicios ----------------------------------------------------------- */
+.services {
+  background: var(--asfalto);
+  color: var(--blanco);
+  border-top: 1px solid var(--asfalto-2);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.service {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.75rem 1.5rem;
+  color: inherit;
   text-decoration: none;
+  border-left: 1px solid var(--asfalto-2);
+  transition: background-color 0.15s ease;
+}
+
+.service:last-child {
+  border-right: 1px solid var(--asfalto-2);
+}
+
+.service:hover {
+  background: var(--asfalto-2);
+}
+
+.service__icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--senal);
+}
+
+.service strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-l);
   font-weight: 600;
-  border-radius: 6px;
-  transition: background-color 0.2s, color 0.2s;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.1;
 }
 
-.btn-outline:hover {
-  background-color: #1a1a1a;
-  color: #ffffff;
+.service span span {
+  color: var(--gris-claro);
+  font-size: var(--t-xs);
 }
 
-
-/* --- 4. LLAMADA A LA ACCIÓN (CTA) --- */
-.cta-section {
-  background-color: #ffc107;
-  padding: 60px 20px;
-  text-align: center;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+/* --- Destacados ---------------------------------------------------------- */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
 }
 
-.cta-content h2 {
-  font-size: 2.2rem;
-  color: #1a1a1a;
-  margin: 0 0 10px 0;
+/* --- Taller -------------------------------------------------------------- */
+.workshop {
+  padding: var(--section-y) 0;
+  background: var(--blanco);
+  border-top: 1px solid var(--linea);
+}
+
+.workshop__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.workshop__media {
+  border-radius: var(--radius-card);
+}
+
+.workshop__text h2 {
+  font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
   font-weight: 800;
 }
 
-.cta-content p {
-  font-size: 1.1rem;
-  color: #333333;
-  margin: 0 0 25px 0;
+.workshop__text p {
+  max-width: 48ch;
+  color: var(--gris);
+  font-size: var(--t-m);
+  margin-bottom: 1.75rem;
 }
 
-.btn-cta {
-  display: inline-block;
-  background-color: #1a1a1a;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 14px 32px;
-  font-weight: 700;
-  border-radius: 6px;
-  transition: background-color 0.2s;
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service,
+  .service:last-child {
+    border: 0;
+    border-bottom: 1px solid var(--asfalto-2);
+    padding: 1.25rem 0;
+  }
+
+  .workshop__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.btn-cta:hover {
-  background-color: #333333;
-}
+@media (max-width: 700px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .hero {
+    min-height: 82vh;
+  }
 
-/* --- RESPONSIVE --- */
-@media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.2rem; }
-  .hero-content p { font-size: 1rem; }
-  .categories-section .container { flex-direction: column; align-items: center; gap: 30px; }
-  .section-title { font-size: 2rem; }
-  .cta-content h2 { font-size: 1.8rem; }
+  .hero__img {
+    object-position: 50% 70%;
+  }
 }

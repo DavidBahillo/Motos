@@ -1,11 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Product, PRODUCTS } from '../products/products.data';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })

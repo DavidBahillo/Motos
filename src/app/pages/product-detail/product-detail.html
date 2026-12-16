@@ -1,33 +1,43 @@
-<section class="detail-container" *ngIf="product; else notFound">
-  <a routerLink="/productos" class="back-link">Volver al catálogo</a>
+@if (product; as p) {
+  <section class="container detail">
+    <a routerLink="/productos" class="back-link">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      Volver al catálogo
+    </a>
 
-  <article class="detail-card">
-    <div class="detail-image">
-      <img [src]="product.image" [alt]="product.alt" />
-      <span class="detail-badge" *ngIf="product.badge">{{ product.badge }}</span>
+    <div class="detail__grid">
+      <div class="moto-frame detail__media">
+        <img [src]="p.image" [alt]="p.alt" width="1600" height="1067" />
+        @if (p.badge) {
+          <span class="badge detail__badge">{{ p.badge }}</span>
+        }
+      </div>
+
+      <div class="detail__info">
+        <p class="detail__type">{{ p.category }}</p>
+        <h1>{{ p.name }}</h1>
+        <p class="detail__desc">{{ p.longDescription }}</p>
+
+        <dl class="specs">
+          <div><dt>Motor</dt><dd>{{ p.engine }}</dd></div>
+          <div><dt>Potencia</dt><dd>{{ p.power }}</dd></div>
+          <div><dt>Peso</dt><dd>{{ p.weight }}</dd></div>
+          <div><dt>Altura de asiento</dt><dd>{{ p.seatHeight }}</dd></div>
+        </dl>
+
+        <div class="price-plate">
+          <span>Precio</span>
+          <strong>{{ p.price }}</strong>
+        </div>
+
+        <a routerLink="/contacto" class="btn btn--primary btn--block">Solicitar información</a>
+      </div>
     </div>
-
-    <div class="detail-info">
-      <h2>{{ product.name }}</h2>
-      <p class="detail-price">{{ product.price }}</p>
-      <p class="detail-description">{{ product.longDescription }}</p>
-
-      <ul class="detail-specs">
-        <li><strong>Motor:</strong> {{ product.engine }}</li>
-        <li><strong>Potencia:</strong> {{ product.power }}</li>
-        <li><strong>Peso:</strong> {{ product.weight }}</li>
-        <li><strong>Altura de asiento:</strong> {{ product.seatHeight }}</li>
-      </ul>
-
-      <a routerLink="/contacto" class="btn-contact">Solicitar información</a>
-    </div>
-  </article>
-</section>
-
-<ng-template #notFound>
-  <section class="not-found">
-    <h2>Moto no encontrada</h2>
-    <p>La moto que intentas ver no existe o ya no está disponible.</p>
-    <a routerLink="/productos" class="btn-back">Volver a productos</a>
   </section>
-</ng-template>
+} @else {
+  <section class="container not-found">
+    <h1>No encontramos esta moto</h1>
+    <p>Puede que ya se haya vendido o que el enlace no sea correcto. Revisa el catálogo para ver las motos disponibles.</p>
+    <a routerLink="/productos" class="btn btn--dark">Ver catálogo</a>
+  </section>
+}

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLinkActive, RouterModule } from '@angular/router';
+import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterModule, RouterLinkActive],
+  imports: [RouterModule, RouterLinkActive, Logo],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

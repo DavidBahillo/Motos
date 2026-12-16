@@ -1,122 +1,81 @@
-/* Contenedor General */
-.about-container {
-  max-width: 1200px;
-  margin: 60px auto;
-  padding: 0 20px;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+.about {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: var(--section-y);
 }
 
-/* --- SECCIÓN HERO (Presentación) --- */
-.about-hero {
-  display: flex;
-  align-items: center;
-  gap: 50px;
-  margin-bottom: 80px;
-}
-
-.about-text {
-  flex: 1;
-}
-
-.about-text .subtitle {
-  color: #ffc107; /* El amarillo corporativo de la marca */
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-}
-
-.about-text h2 {
-  font-size: 2.5rem;
-  color: #1a1a1a;
-  margin: 10px 0 20px 0;
-}
-
-.about-text p {
-  color: #555555;
-  line-height: 1.7;
-  font-size: 1.1rem;
-  margin-bottom: 15px;
-}
-
-.about-image {
-  flex: 1;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* --- SECCIÓN VALORES --- */
-.values-section {
-  background-color: #f9f9f9;
-  padding: 50px 30px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.values-title {
-  font-size: 2rem;
-  color: #1a1a1a;
-  margin-bottom: 40px;
-}
-
-.values-grid {
+.about__intro {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: var(--section-y);
 }
 
-/* Tarjetas de Valores */
-.value-card {
-  background-color: #ffffff;
-  padding: 30px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-  transition: transform 0.3s ease;
+.about__text h1 {
+  font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
+  font-weight: 800;
+  line-height: 0.95;
+  margin-bottom: 1.25rem;
 }
 
-.value-card:hover {
-  transform: translateY(-5px);
+.about__text p {
+  max-width: 58ch;
+  color: var(--gris);
+  font-size: var(--t-m);
 }
 
-.value-icon {
-  font-size: 2.5rem;
-  margin-bottom: 15px;
+.about__media {
+  border-radius: var(--radius-card);
 }
 
-.value-card h4 {
-  font-size: 1.3rem;
-  color: #1a1a1a;
-  margin: 0 0 10px 0;
+.values h2 {
+  font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
+  font-weight: 800;
+  margin-bottom: 1.5rem;
 }
 
-.value-card p {
-  color: #666666;
-  font-size: 0.95rem;
-  line-height: 1.6;
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 4px solid var(--asfalto);
+}
+
+.value {
+  padding: 1.5rem 1.5rem 0 0;
+}
+
+.value + .value {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--linea);
+}
+
+.value__icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--rio);
+  margin-bottom: 0.75rem;
+}
+
+.value h3 {
+  font-size: var(--t-l);
+  font-weight: 600;
+}
+
+.value p {
+  color: var(--gris);
   margin: 0;
 }
 
-/* --- RESPONSIVE (Móviles) --- */
 @media (max-width: 900px) {
-  .about-hero {
-    flex-direction: column; /* Apila el texto y la imagen verticalmente */
-    gap: 30px;
+  .about__intro,
+  .values__grid {
+    grid-template-columns: 1fr;
   }
 
-  .about-text h2 {
-    font-size: 2rem;
-  }
-
-  .about-image {
-    width: 100%;
-    height: 300px; /* Limitamos el alto de la foto en móvil */
+  .value,
+  .value + .value {
+    padding: 1.25rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--linea);
   }
 }
