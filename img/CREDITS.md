@@ -11,4 +11,10 @@ Recortadas a 3:2 (1600×1067) y convertidas a WebP.
 | naked-street-700.webp | https://images.unsplash.com/photo-1771497705786-62cbb1e35c4b |
 | custom-cruiser-900.webp | https://images.unsplash.com/photo-1515777315835-281b94c9589f |
 | hero-meseta.webp | https://images.unsplash.com/photo-1547906250-5bdf142c606d |
-| taller.webp | https://images.unsplash.com/photo-1636761358757-0a616eb9e17e |
+| nosotros.webp | https://www.pexels.com/photo/8550666/ (Licencia Pexels; recortada a 3:2 y con algo más de contraste) |
+| taller.webp | https://www.pexels.com/photo/3822843/ (Licencia Pexels) |
+| sport-r-series-600-cutout.webp | https://www.pexels.com/photo/5365737/ (Licencia Pexels, fondo eliminado con rembg) |
+| adventure-explorer-x-cutout.webp | https://www.pexels.com/photo/12993746/ (Licencia Pexels, fondo eliminado con rembg) |
+| urban-city-pro-125-cutout.webp | https://www.pexels.com/photo/12142034/ (Licencia Pexels, fondo eliminado con rembg, reflejada y matrícula difuminada) |
+| naked-street-700-cutout.webp | https://www.pexels.com/photo/20674936/ (Licencia Pexels, fondo eliminado con rembg) |
+| custom-cruiser-900-cutout.webp | https://www.pexels.com/photo/10958613/ (Licencia Pexels, fondo eliminado con rembg, reflejada) |
