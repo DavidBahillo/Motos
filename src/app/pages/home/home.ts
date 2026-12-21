@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product, PRODUCTS } from '../products/products.data';
-import { ProductCard } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard],
+  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

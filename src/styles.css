@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Carrión Motor — sistema de diseño global
+   Carrión Motor — sistema de diseño global (modo oscuro)
    Vernáculo de carretera castellana: asfalto, hormigón, amarillo de señal.
    ========================================================================== */
 
@@ -10,21 +10,31 @@
   --hormigon: #ecedea;
   --linea: #d9dbd7;
   --blanco: #ffffff;
-  --senal: #f2b705;
+  --senal: #ffde2f;
   --senal-hover: #ffc929;
   --rio: #1f5f5b;
   --gris: #5f656a;
   --gris-claro: #a9aeb2;
   --error: #b3261e;
   --ok: #1f5f5b;
+  --rio-claro: #6fb8b1;
+
+  /* Tema oscuro (semántico) */
+  --bg: #121417;
+  --surface: #1b1f23;
+  --surface-2: #262b30;
+  --border: #30363c;
+  --text: #ffffff;
+  --text-muted: #a3a9ae;
 
   /* Tipografía */
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-logo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 
   /* Escala 1.25 */
-  --t-xs: 0.875rem;  /* 14 */
-  --t-s: 1rem;       /* 16 */
+  --t-xs: 0.9375rem; /* 15 (Oswald es estrecha: base algo mayor) */
+  --t-s: 1.0625rem;  /* 17 */
   --t-m: 1.25rem;    /* 20 */
   --t-l: 1.5625rem;  /* 25 */
   --t-xl: 1.9375rem; /* 31 */
@@ -34,9 +44,6 @@
   /* Espaciado y forma */
   --gap: 1.5rem;
   --section-y: clamp(3.5rem, 8vw, 6rem);
-  --radius-s: 2px;
-  --radius: 4px;
-  --radius-card: 6px;
   --container: 1200px;
 }
 
@@ -44,6 +51,8 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  /* Sin esquinas redondeadas en ningún elemento, tampoco en controles nativos */
+  border-radius: 0;
 }
 
 html,
@@ -56,9 +65,12 @@ body {
 body {
   font-family: var(--font-body);
   font-size: var(--t-s);
-  line-height: 1.6;
-  color: var(--asfalto);
-  background: var(--hormigon);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  background: var(--bg);
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -77,6 +89,7 @@ h4 {
   line-height: 1.1;
   margin: 0 0 0.5em;
   letter-spacing: 0.005em;
+  color: var(--text);
 }
 
 p {
@@ -84,7 +97,7 @@ p {
 }
 
 a {
-  color: var(--rio);
+  color: var(--rio-claro);
 }
 
 :focus-visible {
@@ -122,13 +135,14 @@ a {
 
 .page-head h1 {
   font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
-  font-weight: 800;
+  font-weight: 700;
+  text-transform: uppercase;
   margin-bottom: 0.25em;
 }
 
 .page-head p {
   max-width: 60ch;
-  color: var(--gris);
+  color: var(--text-muted);
   font-size: var(--t-m);
   margin: 0;
 }
@@ -144,12 +158,12 @@ a {
 
 .section-head h2 {
   font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
-  font-weight: 800;
+  font-weight: 700;
   margin: 0;
 }
 
 .section-head p {
-  color: var(--gris);
+  color: var(--text-muted);
   max-width: 52ch;
   margin: 0.25rem 0 0;
 }
@@ -163,11 +177,10 @@ a {
   min-height: 48px;
   padding: 0 1.5rem;
   border: 2px solid transparent;
-  border-radius: var(--radius);
   font-family: var(--font-display);
   font-size: var(--t-m);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -184,23 +197,24 @@ a {
 }
 
 .btn--dark {
-  background: var(--asfalto);
-  color: var(--blanco);
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 .btn--dark:hover {
-  background: var(--asfalto-2);
+  background: var(--border);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--asfalto);
-  border-color: var(--asfalto);
+  color: var(--text);
+  border-color: var(--text);
 }
 
 .btn--ghost:hover {
-  background: var(--asfalto);
-  color: var(--blanco);
+  background: var(--text);
+  color: var(--asfalto);
 }
 
 /* Variante sobre fondo oscuro */
@@ -219,17 +233,32 @@ a {
   width: 100%;
 }
 
+/* Botón con flecha: la flecha se desplaza un poco al pasar el ratón */
+.btn__arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .btn__arrow--right {
+  transform: translateX(4px);
+}
+
+.btn:hover .btn__arrow--left {
+  transform: translateX(-4px);
+}
+
 /* --- Etiquetas ------------------------------------------------------------ */
 .badge {
   display: inline-block;
   padding: 0.3rem 0.6rem;
-  border-radius: var(--radius-s);
   background: var(--rio);
   color: var(--blanco);
   font-family: var(--font-display);
   font-size: var(--t-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1;
 }
 
@@ -237,7 +266,7 @@ a {
 .moto-frame {
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--linea);
+  background: var(--surface-2);
 }
 
 .moto-frame img {
@@ -266,7 +295,8 @@ a {
 }
 
 .field label {
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 400;
   font-size: var(--t-xs);
 }
 
@@ -276,10 +306,9 @@ a {
   width: 100%;
   min-height: 48px;
   padding: 0.75rem 0.9rem;
-  border: 1px solid var(--gris-claro);
-  border-radius: var(--radius);
-  background: var(--blanco);
-  color: var(--asfalto);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
   transition: border-color 0.15s ease;
 }
@@ -293,15 +322,15 @@ a {
 .field textarea:focus-visible {
   outline: 3px solid var(--senal);
   outline-offset: 0;
-  border-color: var(--asfalto);
+  border-color: var(--senal);
 }
 
 .field .invalid {
-  border-color: var(--error);
+  border-color: #f28b82;
 }
 
 .field .error {
-  color: var(--error);
+  color: #f28b82;
   font-size: var(--t-xs);
 }
 

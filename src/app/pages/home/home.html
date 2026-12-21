@@ -1,11 +1,13 @@
 <!-- Hero: carretera de meseta a sangre y titular en condensada -->
 <section class="hero">
+  <!-- Copia desenfocada de la misma foto: solo se ve si la pantalla es más ancha que la foto -->
+  <img class="hero__backdrop" src="img/pexels-entero-28872199.jpg" alt="" aria-hidden="true" />
   <img
     class="hero__img"
-    src="img/hero-meseta.webp"
-    alt="Motorista detenido en una carretera recta entre colinas secas"
-    width="2400"
-    height="1502"
+    src="img/pexels-entero-28872199.jpg"
+    alt="Motorista con una naked amarilla detenido en una carretera con curvas entre árboles"
+    width="1920"
+    height="1080"
     fetchpriority="high"
   />
   <div class="container hero__content">
@@ -61,15 +63,45 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2>Modelos destacados</h2>
-        <p>Unidades en exposición en nuestra tienda, listas para probar.</p>
+        <h2 class="home-title">Tu próxima <span>moto</span></h2>
       </div>
       <a routerLink="/productos" class="btn btn--ghost">Ver todas las motos</a>
     </div>
 
-    <div class="featured-grid">
-      @for (product of featuredProducts; track product.id) {
-        <app-product-card [product]="product" />
+    <div class="showcase">
+      @for (product of featuredProducts; track product.id; let odd = $odd) {
+        <article class="showcase__item" [class.showcase__item--reverse]="odd">
+          <div class="showcase__media">
+            <img
+              [src]="product.cutout ?? product.image"
+              [alt]="product.cutoutAlt ?? product.alt"
+              loading="lazy"
+            />
+          </div>
+          <div class="showcase__text">
+            <p class="showcase__type">
+              {{ product.category }}
+              @if (product.badge) {
+                <span class="badge">{{ product.badge }}</span>
+              }
+            </p>
+            <h3 class="showcase__name">{{ product.name }}</h3>
+            <p class="showcase__desc">{{ product.description }}</p>
+            <div class="showcase__foot">
+              <span class="showcase__price">{{ product.price }}</span>
+              <a class="btn btn--primary" [routerLink]="['/productos', product.id]">
+                <!-- Primera moto (imagen a la izquierda): flecha hacia la imagen; alternas, hacia la derecha -->
+                @if (odd) {
+                  Ver más
+                  <svg class="icon btn__arrow btn__arrow--right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                } @else {
+                  <svg class="icon btn__arrow btn__arrow--left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                  Ver más
+                }
+              </a>
+            </div>
+          </div>
+        </article>
       }
     </div>
   </div>
@@ -79,7 +111,7 @@
 <section class="workshop">
   <div class="container workshop__grid">
     <div class="moto-frame workshop__media">
-      <img src="img/taller.webp" alt="Mecánico revisando una moto trail en el taller" width="1600" height="1067" loading="lazy" />
+      <img src="img/taller.webp" alt="Mecánico revisando el motor de una moto en el taller" width="1600" height="1067" loading="lazy" />
     </div>
     <div class="workshop__text">
       <h2>¿Tu moto necesita una revisión?</h2>

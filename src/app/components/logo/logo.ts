@@ -34,7 +34,7 @@ import { Component, input } from '@angular/core';
     .logo__mark { width: 2.5rem; height: 2.5rem; flex: none; }
     .logo__road { fill: none; stroke: var(--road); stroke-width: 13; }
     .logo__line { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-dasharray: 5 4.5; }
-    .logo__type { display: flex; flex-direction: column; font-family: var(--font-display); }
+    .logo__type { display: flex; flex-direction: column; font-family: var(--font-logo); }
     .logo__name { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; }
     .logo__sub { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; margin-top: 0.1rem; }
   `,

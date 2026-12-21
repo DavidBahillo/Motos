@@ -5,32 +5,74 @@
       Volver al catálogo
     </a>
 
-    <div class="detail__grid">
-      <div class="moto-frame detail__media">
-        <img [src]="p.image" [alt]="p.alt" width="1600" height="1067" />
-        @if (p.badge) {
-          <span class="badge detail__badge">{{ p.badge }}</span>
-        }
+    <!-- Primer vistazo: moto a la izquierda, nombre, características y precio a la derecha -->
+    <div class="detail__top">
+      <!-- Escenario: la misma moto recortada que en el catálogo, sobre la carretera -->
+      <div class="stage">
+        <span class="stage__ghost" aria-hidden="true">{{ p.category }}</span>
+        <img
+          class="stage__bike"
+          [src]="p.cutout ?? p.image"
+          [alt]="p.cutoutAlt ?? p.alt"
+          width="1400"
+          height="794"
+        />
+        <span class="stage__floor" aria-hidden="true">
+          <span class="stage__road"></span>
+        </span>
       </div>
 
       <div class="detail__info">
-        <p class="detail__type">{{ p.category }}</p>
+        <p class="detail__type">
+          {{ p.category }}
+          @if (p.badge) {
+            <span class="badge">{{ p.badge }}</span>
+          }
+        </p>
         <h1>{{ p.name }}</h1>
-        <p class="detail__desc">{{ p.longDescription }}</p>
 
         <dl class="specs">
-          <div><dt>Motor</dt><dd>{{ p.engine }}</dd></div>
-          <div><dt>Potencia</dt><dd>{{ p.power }}</dd></div>
-          <div><dt>Peso</dt><dd>{{ p.weight }}</dd></div>
-          <div><dt>Altura de asiento</dt><dd>{{ p.seatHeight }}</dd></div>
+          <div class="spec">
+            <dt>Motor</dt>
+            <dd>{{ p.engine }}</dd>
+          </div>
+          <div class="spec">
+            <dt>Potencia</dt>
+            <dd>{{ p.power }}</dd>
+          </div>
+          <div class="spec">
+            <dt>Peso</dt>
+            <dd>{{ p.weight }}</dd>
+          </div>
+          <div class="spec">
+            <dt>Altura de asiento</dt>
+            <dd>{{ p.seatHeight }}</dd>
+          </div>
         </dl>
 
-        <div class="price-plate">
-          <span>Precio</span>
-          <strong>{{ p.price }}</strong>
+        <div class="buy">
+          <div class="buy__price">
+            <span>Precio al contado</span>
+            <strong>{{ p.price }}</strong>
+          </div>
+          <p class="buy__note">IVA incluido. Preparación y revisión en nuestro taller antes de la entrega.</p>
+          <div class="buy__actions">
+            <a routerLink="/contacto" class="btn btn--primary">
+              Solicitar información
+              <svg class="icon btn__arrow btn__arrow--right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a routerLink="/contacto" class="btn btn--ghost">Pedir prueba</a>
+          </div>
         </div>
+      </div>
+    </div>
 
-        <a routerLink="/contacto" class="btn btn--primary btn--block">Solicitar información</a>
+    <!-- Descripción -->
+    <div class="detail__about">
+      <h2>Sobre esta moto</h2>
+      <div class="detail__about-text">
+        <p class="detail__lead">{{ p.description }}</p>
+        <p class="detail__desc">{{ p.longDescription }}</p>
       </div>
     </div>
   </section>

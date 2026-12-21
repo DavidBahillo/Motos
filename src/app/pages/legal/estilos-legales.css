@@ -8,14 +8,14 @@
 
 .legal-container h1 {
   font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 0.25rem;
 }
 
 .legal-date {
   display: block;
   margin-bottom: 2.5rem;
-  color: var(--gris);
+  color: var(--text-muted);
   font-size: var(--t-xs);
 }
 
@@ -27,13 +27,13 @@
   font-size: var(--t-l);
   font-weight: 600;
   padding-top: 1rem;
-  border-top: 1px solid var(--linea);
+  border-top: 1px solid var(--border);
   margin-bottom: 0.75rem;
 }
 
 .legal-container p,
 .legal-container li {
-  color: var(--asfalto);
+  color: var(--text-muted);
 }
 
 .legal-container ul {

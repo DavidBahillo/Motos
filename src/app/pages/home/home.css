@@ -1,44 +1,74 @@
-/* --- Hero ---------------------------------------------------------------- */
+/* --- Hero ----------------------------------------------------------------
+   Medidas de la foto (1920x1080): el casco empieza en el 15,9% de su altura y
+   las ruedas acaban en el 89,3%; el centro del conjunto está en el 52,6%.
+   - El hero mide 45vw, pero nunca más que la pantalla menos cabecera y ~70px,
+     para que siempre asome el contenido de debajo.
+   - La foto mide siempre 125% de la altura del hero (el motorista y la moto
+     ocupan el 92% del alto, con aire arriba y abajo), va centrada en ellos y
+     pegada a la derecha: nunca se cortan ni el casco ni las ruedas.
+   - Si con esa altura la foto no llega a cubrir todo el ancho, el hueco de la
+     izquierda lo rellena una copia desenfocada de la misma foto.
+   - El título empieza a la altura del cuello del motorista (30,1% de la
+     foto, --hero-neck). */
 .hero {
+  --hero-img-h: 125cqh;
+  --hero-img-top: calc(50cqh - 0.526 * var(--hero-img-h));
+  --hero-neck: calc(var(--hero-img-top) + 0.301 * var(--hero-img-h));
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: min(88vh, 820px);
+  align-items: flex-start;
+  container-type: size;
+  height: clamp(420px, 45vw, calc(100vh - 150px));
   overflow: hidden;
-  background: var(--asfalto);
+  background: var(--bg);
   color: var(--blanco);
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  max-width: none;
+  height: calc(100% + 80px);
+  object-fit: cover;
+  object-position: 0 55%;
+  filter: blur(28px) brightness(0.75);
 }
 
 .hero__img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 65%;
+  top: var(--hero-img-top);
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: var(--hero-img-h);
+  aspect-ratio: 16 / 9;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%);
 }
 
-/* Degradado solo abajo a la izquierda, para leer el texto sin tapar la moto */
+/* Sombreado suave solo bajo el texto para que se lea */
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(35 39 43 / 0.92) 0%, rgb(35 39 43 / 0.55) 38%, rgb(35 39 43 / 0) 70%);
+  background: linear-gradient(to right, rgb(18 20 23 / 0.7) 0%, rgb(18 20 23 / 0.35) 35%, rgb(18 20 23 / 0) 55%);
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  padding-top: 6rem;
-  padding-bottom: clamp(2.5rem, 7vw, 5rem);
+  /* La parte alta de las mayúsculas del título coincide con el cuello */
+  padding-top: calc(var(--hero-neck) - 0.12 * clamp(2.5rem, 5vw, 4.5rem));
+  padding-bottom: 1.5rem;
 }
 
 .hero__title {
-  max-width: 11ch;
+  max-width: 15ch;
   margin: 0;
-  font-size: clamp(3.25rem, 9vw, 7.5rem);
-  font-weight: 800;
-  line-height: 0.9;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -49,7 +79,7 @@
   display: block;
   width: min(420px, 70%);
   height: 6px;
-  margin: 1.5rem 0;
+  margin: 1.25rem 0;
   background: repeating-linear-gradient(90deg, var(--senal) 0 36px, transparent 36px 58px);
   transform-origin: left;
   animation: road-in 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -57,9 +87,9 @@
 
 .hero__lead {
   max-width: 36ch;
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
   font-size: var(--t-m);
-  color: var(--hormigon);
+  color: var(--text-muted);
 }
 
 .hero__actions {
@@ -122,7 +152,7 @@
   display: block;
   font-family: var(--font-display);
   font-size: var(--t-l);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
 }
 
@@ -131,18 +161,113 @@
   font-size: var(--t-xs);
 }
 
-/* --- Destacados ---------------------------------------------------------- */
-.featured-grid {
+/* --- Destacados: imagen y texto alternos -------------------------------- */
+/* Título de sección grande, en mayúsculas */
+.section-head .home-title {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.section-head .home-title + p {
+  margin-top: 0.85rem;
+  font-size: var(--t-m);
+}
+
+.section-head .home-title span {
+  color: var(--senal);
+}
+
+.showcase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 5.5rem);
+}
+
+.showcase__item {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--gap);
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+/* Segunda (y alternas): imagen a la derecha, textos a la izquierda */
+.showcase__item--reverse {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.showcase__item--reverse .showcase__media {
+  order: 2;
+}
+
+.showcase__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+}
+
+.showcase__media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.showcase__type {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  color: var(--senal);
+  font-family: var(--font-display);
+  font-size: var(--t-m);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.showcase__name {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.showcase__desc {
+  max-width: 44ch;
+  margin-bottom: 1.75rem;
+  color: var(--text-muted);
+  font-size: var(--t-m);
+}
+
+.showcase__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+
+.showcase__price {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* --- Taller -------------------------------------------------------------- */
 .workshop {
   padding: var(--section-y) 0;
-  background: var(--blanco);
-  border-top: 1px solid var(--linea);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .workshop__grid {
@@ -153,17 +278,16 @@
 }
 
 .workshop__media {
-  border-radius: var(--radius-card);
 }
 
 .workshop__text h2 {
   font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .workshop__text p {
   max-width: 48ch;
-  color: var(--gris);
+  color: var(--text-muted);
   font-size: var(--t-m);
   margin-bottom: 1.75rem;
 }
@@ -181,21 +305,45 @@
     padding: 1.25rem 0;
   }
 
-  .workshop__grid {
+  .workshop__grid,
+  .showcase__item,
+  .showcase__item--reverse {
     grid-template-columns: 1fr;
+  }
+
+  .showcase__item--reverse .showcase__media {
+    order: 0;
   }
 }
 
 @media (max-width: 700px) {
-  .featured-grid {
-    grid-template-columns: 1fr;
+  /* En móvil la foto va entera arriba y el texto debajo */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    container-type: normal;
+    height: auto;
   }
 
-  .hero {
-    min-height: 82vh;
+  .hero__backdrop {
+    display: none;
   }
 
   .hero__img {
-    object-position: 50% 70%;
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__content {
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
   }
 }

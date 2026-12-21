@@ -13,31 +13,32 @@
 
 .about__text h1 {
   font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
-  font-weight: 800;
-  line-height: 0.95;
+  font-weight: 700;
+  line-height: 1.02;
   margin-bottom: 1.25rem;
+  text-transform: uppercase;
 }
 
 .about__text p {
   max-width: 58ch;
-  color: var(--gris);
+  color: var(--text-muted);
   font-size: var(--t-m);
 }
 
 .about__media {
-  border-radius: var(--radius-card);
 }
 
 .values h2 {
   font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
-  font-weight: 800;
+  font-weight: 700;
+  text-transform: uppercase;
   margin-bottom: 1.5rem;
 }
 
 .values__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 4px solid var(--asfalto);
+  border-top: 4px solid var(--senal);
 }
 
 .value {
@@ -46,13 +47,13 @@
 
 .value + .value {
   padding-left: 1.5rem;
-  border-left: 1px solid var(--linea);
+  border-left: 1px solid var(--border);
 }
 
 .value__icon {
   width: 2rem;
   height: 2rem;
-  color: var(--rio);
+  color: var(--senal);
   margin-bottom: 0.75rem;
 }
 
@@ -62,7 +63,7 @@
 }
 
 .value p {
-  color: var(--gris);
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -76,6 +77,6 @@
   .value + .value {
     padding: 1.25rem 0;
     border-left: 0;
-    border-bottom: 1px solid var(--linea);
+    border-bottom: 1px solid var(--border);
   }
 }

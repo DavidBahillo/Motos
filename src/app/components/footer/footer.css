@@ -1,6 +1,6 @@
 .main-footer {
   background: var(--asfalto);
-  color: var(--gris-claro);
+  color: var(--text-muted);
   padding-top: 3.5rem;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .footer-column ul a {
-  color: var(--gris-claro);
+  color: var(--text-muted);
   font-size: var(--t-xs);
   text-decoration: none;
 }
@@ -62,7 +62,6 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--asfalto-2);
-  border-radius: var(--radius);
   background: var(--asfalto-2);
   color: var(--blanco);
   transition: background-color 0.15s ease, color 0.15s ease;

@@ -6,6 +6,9 @@ export interface Product {
   longDescription: string;
   price: string;
   image: string;
+  /** Recorte sin fondo (PNG/WebP con transparencia) para la home */
+  cutout?: string;
+  cutoutAlt?: string;
   alt: string;
   badge?: string;
   featured?: boolean;
@@ -26,6 +29,8 @@ export const PRODUCTS: Product[] = [
       'Una superdeportiva equilibrada para quienes buscan sensaciones de circuito en uso diario. Su chasis ligero y su electrónica de asistencia te permiten atacar curvas con precisión y seguridad.',
     price: '8.999 €',
     image: 'img/sport-r-series-600.webp',
+    cutout: 'img/sport-r-series-600-cutout.webp',
+    cutoutAlt: 'Moto deportiva verde y negra vista de perfil',
     alt: 'Moto deportiva roja aparcada sobre asfalto, vista de tres cuartos',
     badge: 'Novedad',
     featured: true,
@@ -44,6 +49,8 @@ export const PRODUCTS: Product[] = [
       'Preparada para aventura real, con postura cómoda, gran autonomía y suspensiones de largo recorrido. Perfecta para enlazar autopista, puertos de montaña y tramos de tierra sin esfuerzo.',
     price: '11.450 €',
     image: 'img/adventure-explorer-x.webp',
+    cutout: 'img/adventure-explorer-x-cutout.webp',
+    cutoutAlt: 'Moto trail negra con defensas vista de perfil',
     alt: 'Moto trail con maletas aparcada junto a una carretera de montaña',
     badge: 'Oferta',
     featured: true,
@@ -62,6 +69,8 @@ export const PRODUCTS: Product[] = [
       'Un scooter urbano pensado para el día a día. Bajo consumo, mantenimiento sencillo y excelente maniobrabilidad para moverte con rapidez por ciudad con máximo confort.',
     price: '3.200 €',
     image: 'img/urban-city-pro-125.webp',
+    cutout: 'img/urban-city-pro-125-cutout.webp',
+    cutoutAlt: 'Scooter clásico verde con asiento marrón visto de perfil',
     alt: 'Scooter naranja aparcado de perfil en una calle empedrada',
     engine: 'Monocilíndrico, 125 cc',
     power: '12 CV',
@@ -78,6 +87,8 @@ export const PRODUCTS: Product[] = [
       'Una naked polivalente con gran respuesta en medios y parte ciclo ágil. Disfruta de aceleración contundente y control total tanto en trayectos cortos como en escapadas de fin de semana.',
     price: '7.450 €',
     image: 'img/naked-street-700.webp',
+    cutout: 'img/naked-street-700-cutout.webp',
+    cutoutAlt: 'Moto naked gris y negra vista de perfil',
     alt: 'Moto naked naranja y negra de perfil sobre la hierba',
     engine: 'Bicilíndrico, 689 cc',
     power: '74 CV',
@@ -94,6 +105,8 @@ export const PRODUCTS: Product[] = [
       'Cruiser de carácter con ergonomía relajada y gran estabilidad en carretera. Ideal para rutas largas gracias a su entrega suave de potencia y su asiento confortable para piloto y pasajero.',
     price: '9.980 €',
     image: 'img/custom-cruiser-900.webp',
+    cutout: 'img/custom-cruiser-900-cutout.webp',
+    cutoutAlt: 'Moto custom plateada con parabrisas vista de perfil',
     alt: 'Moto custom cromada y cobre aparcada de perfil junto a un muro de piedra',
     engine: 'V-Twin, 900 cc',
     power: '68 CV',
