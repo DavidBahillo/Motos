@@ -1,7 +1,6 @@
 # Créditos de imágenes
 
-Fotografías de [Unsplash](https://unsplash.com) bajo la [Licencia Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin atribución obligatoria).
-Recortadas a 3:2 (1600×1067) y convertidas a WebP.
+Salvo que la tabla indique otra cosa, fotografías de [Unsplash](https://unsplash.com) bajo la [Licencia Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin atribución obligatoria), recortadas a 3:2 (1600×1067) y convertidas a WebP.
 
 | Archivo | Origen |
 |---|---|
@@ -12,9 +11,12 @@ Recortadas a 3:2 (1600×1067) y convertidas a WebP.
 | custom-cruiser-900.webp | https://images.unsplash.com/photo-1515777315835-281b94c9589f |
 | hero-meseta.webp | https://images.unsplash.com/photo-1547906250-5bdf142c606d |
 | nosotros.webp | https://www.pexels.com/photo/8550666/ (Licencia Pexels; recortada a 3:2 y con algo más de contraste) |
+| nosotros-mecanico.webp | https://www.motociclismo.es/uploads/s1/12/31/08/33/mecanico-de-motos_2_790x454.jpeg (**licencia sin confirmar**; recortada a 3:2, 681×454) |
+| pexels-entero-28872199.jpg | https://www.pexels.com/photo/28872199/ (Licencia Pexels) |
 | taller.webp | https://www.pexels.com/photo/3822843/ (Licencia Pexels) |
 | sport-r-series-600-cutout.webp | https://www.pexels.com/photo/5365737/ (Licencia Pexels, fondo eliminado con rembg) |
 | adventure-explorer-x-cutout.webp | https://www.pexels.com/photo/12993746/ (Licencia Pexels, fondo eliminado con rembg) |
+| adventure-explorer-x-cutout-izq.webp | La misma que adventure-explorer-x-cutout.webp, reflejada y con los rótulos corregidos para que se lean bien |
 | urban-city-pro-125-cutout.webp | https://www.pexels.com/photo/12142034/ (Licencia Pexels, fondo eliminado con rembg, reflejada y matrícula difuminada) |
 | naked-street-700-cutout.webp | https://www.pexels.com/photo/20674936/ (Licencia Pexels, fondo eliminado con rembg) |
 | custom-cruiser-900-cutout.webp | https://www.pexels.com/photo/10958613/ (Licencia Pexels, fondo eliminado con rembg, reflejada) |
