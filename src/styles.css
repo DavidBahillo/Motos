@@ -11,7 +11,6 @@
   --linea: #d9dbd7;
   --blanco: #ffffff;
   --senal: #ffde2f;
-  --senal-hover: #ffc929;
   --rio: #1f5f5b;
   --gris: #5f656a;
   --gris-claro: #a9aeb2;
@@ -28,18 +27,22 @@
   --text-muted: #a3a9ae;
 
   /* Tipografía */
-  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
-  --font-body: 'Oswald', 'Arial Narrow', sans-serif;
+  --font: 'Bricolage Grotesque', system-ui, sans-serif;
+  /* Bricolage llega hasta 800: este trazo del color del texto la engorda hasta un 900 */
+  --title-stroke: 0.022em;
   --font-logo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 
   /* Escala 1.25 */
-  --t-xs: 0.9375rem; /* 15 (Oswald es estrecha: base algo mayor) */
-  --t-s: 1.0625rem;  /* 17 */
-  --t-m: 1.25rem;    /* 20 */
+  --t-xs: 0.875rem;  /* 14 */
+  --t-s: 1rem;       /* 16 */
+  --t-m: 1.125rem;   /* 18 */
   --t-l: 1.5625rem;  /* 25 */
   --t-xl: 1.9375rem; /* 31 */
   --t-2xl: 2.4375rem;/* 39 */
   --t-3xl: 3.8125rem;/* 61 */
+
+  /* Línea de carretera: «round» ajusta los trazos al ancho para que no quede ninguno cortado */
+  --road: linear-gradient(90deg, var(--senal) 62%, transparent 62%) 0 0 / 58px 100% round;
 
   /* Espaciado y forma */
   --gap: 1.5rem;
@@ -63,11 +66,10 @@ body {
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: var(--t-s);
-  font-weight: 300;
-  line-height: 1.65;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--text-muted);
   background: var(--bg);
   color-scheme: dark;
@@ -84,12 +86,20 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.1;
+  font-family: var(--font);
+  font-weight: 800;
+  font-stretch: 88%;
+  -webkit-text-stroke: var(--title-stroke) currentColor;
+  line-height: 1.05;
   margin: 0 0 0.5em;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.01em;
   color: var(--text);
+}
+
+/* Contraste de pesos dentro de un mismo título */
+.t-light {
+  font-weight: 500;
+  -webkit-text-stroke-width: 0;
 }
 
 p {
@@ -114,6 +124,8 @@ a {
 
 .main-content {
   flex: 1;
+  /* Lo que entra desde fuera de la pantalla no genera barra horizontal */
+  overflow-x: clip;
 }
 
 .container {
@@ -135,7 +147,7 @@ a {
 
 .page-head h1 {
   font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 0.25em;
 }
@@ -177,56 +189,56 @@ a {
   min-height: 48px;
   padding: 0 1.5rem;
   border: 2px solid transparent;
-  font-family: var(--font-display);
-  font-size: var(--t-m);
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-family: var(--font);
+  font-size: var(--t-s);
+  font-weight: 600;
+  font-stretch: 92%;
+  white-space: nowrap;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn--primary {
-  background: var(--senal);
+/* Hover único para todos los botones: un relleno blanco sube desde abajo y, al
+   salir, se marcha por arriba. Va como imagen de fondo, sin pseudoelementos ni
+   posición, para no chocar con el enlace extendido de las tarjetas. */
+.btn,
+.btn-fill {
+  background-image: linear-gradient(var(--blanco), var(--blanco));
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: 100% 0%;
+  transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease 0.08s,
+    border-color 0.2s ease 0.08s;
+}
+
+.btn:hover,
+.btn:focus-visible,
+.btn-fill:hover,
+.btn-fill:focus-visible,
+.card:hover .btn {
+  background-position: bottom;
+  background-size: 100% 100%;
+  border-color: var(--blanco);
   color: var(--asfalto);
 }
 
-.btn--primary:hover {
-  background: var(--senal-hover);
+.btn--primary {
+  background-color: var(--senal);
+  color: var(--asfalto);
 }
 
 .btn--dark {
-  background: var(--surface-2);
+  background-color: var(--surface-2);
   color: var(--text);
   border-color: var(--border);
 }
 
-.btn--dark:hover {
-  background: var(--border);
-}
-
 .btn--ghost {
-  background: transparent;
+  background-color: transparent;
   color: var(--text);
   border-color: var(--text);
-}
-
-.btn--ghost:hover {
-  background: var(--text);
-  color: var(--asfalto);
-}
-
-/* Variante sobre fondo oscuro */
-.btn--ghost-light {
-  background: transparent;
-  color: var(--blanco);
-  border-color: var(--blanco);
-}
-
-.btn--ghost-light:hover {
-  background: var(--blanco);
-  color: var(--asfalto);
 }
 
 .btn--block {
@@ -240,7 +252,8 @@ a {
   transition: transform 0.2s ease;
 }
 
-.btn:hover .btn__arrow--right {
+.btn:hover .btn__arrow--right,
+.card:hover .btn__arrow--right {
   transform: translateX(4px);
 }
 
@@ -254,7 +267,7 @@ a {
   padding: 0.3rem 0.6rem;
   background: var(--rio);
   color: var(--blanco);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--t-xs);
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -334,6 +347,77 @@ a {
   font-size: var(--t-xs);
 }
 
+/* --- Animaciones de entrada ------------------------------------------------
+   Las activa la directiva appReveal al ver el bloque. Con relleno «backwards»
+   no queda nada aplicado al terminar, así que los :hover siguen funcionando. */
+.reveal:not(.is-visible) [data-reveal] {
+  opacity: 0;
+}
+
+.reveal.is-visible [data-reveal] {
+  animation: reveal var(--reveal-time, 0.9s) cubic-bezier(0.16, 0.8, 0.24, 1) backwards;
+  animation-delay: calc(var(--reveal-base, 0s) + var(--reveal-delay, 0s));
+}
+
+[data-reveal='left'] {
+  --reveal-from: translateX(calc(-1 * var(--reveal-x, 120px)));
+}
+
+[data-reveal='right'] {
+  --reveal-from: translateX(var(--reveal-x, 120px));
+}
+
+[data-reveal='up'] {
+  --reveal-from: translateY(48px);
+}
+
+/* Línea de carretera que se dibuja de izquierda a derecha */
+[data-reveal='road'] {
+  --reveal-from: scaleX(0);
+  transform-origin: left;
+}
+
+/* Lista cuyos elementos aparecen de uno en uno */
+.reveal-seq {
+  --reveal-time: 0.7s;
+  --reveal-step: 0.55s;
+}
+
+.reveal-seq > :nth-child(2) {
+  --reveal-delay: var(--reveal-step);
+}
+
+.reveal-seq > :nth-child(3) {
+  --reveal-delay: calc(2 * var(--reveal-step));
+}
+
+.reveal-seq > :nth-child(4) {
+  --reveal-delay: calc(3 * var(--reveal-step));
+}
+
+/* Se descubre de izquierda a derecha, como si se escribiera */
+.reveal.is-visible [data-reveal='wipe'] {
+  animation-name: reveal-wipe;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+    transform: translateX(-60px);
+  }
+  to {
+    clip-path: inset(-0.2em -0.1em -0.2em 0);
+    transform: none;
+  }
+}
+
 /* --- Accesibilidad --------------------------------------------------------- */
 .visually-hidden {
   position: absolute;
@@ -351,5 +435,10 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }

@@ -9,11 +9,13 @@
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
   margin-bottom: var(--section-y);
+  --reveal-time: 1.2s;
+  --reveal-x: 40vw;
 }
 
 .about__text h1 {
   font-size: clamp(var(--t-2xl), 5vw, var(--t-3xl));
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.02;
   margin-bottom: 1.25rem;
   text-transform: uppercase;
@@ -26,11 +28,12 @@
 }
 
 .about__media {
+  --reveal-delay: 0.2s;
 }
 
 .values h2 {
   font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
 }
@@ -39,6 +42,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 4px solid var(--senal);
+  --reveal-base: 0.3s;
 }
 
 .value {
@@ -59,7 +63,7 @@
 
 .value h3 {
   font-size: var(--t-l);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .value p {

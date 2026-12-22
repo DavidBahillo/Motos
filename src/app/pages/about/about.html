@@ -1,9 +1,9 @@
 <section class="container about">
-  <div class="about__intro">
-    <div class="about__text">
-      <h1>Un taller de barrio que también vende motos</h1>
+  <div class="about__intro" appReveal>
+    <div class="about__text" data-reveal="left">
+      <h1>Un taller de barrio <span class="t-light">que también vende motos</span></h1>
       <p>
-        Carrión Motor nació como taller en el Camino de la Vega y con los años sumó la exposición de motos
+        Carrión Motor nació como taller en Lorem ipsum y con los años sumó la exposición de motos
         nuevas. Seguimos trabajando igual: te escuchamos, te dejamos probar y te recomendamos la moto
         que encaja con tu forma de rodar, no la que más nos conviene vender.
       </p>
@@ -12,29 +12,31 @@
         para que la recojas lista para la carretera.
       </p>
     </div>
-    <div class="moto-frame about__media">
+    <div class="moto-frame about__media" data-reveal="right">
       <img src="img/nosotros-mecanico.webp" alt="Mecánico de Carrión Motor cambiando el aceite de una moto en el taller" width="681" height="454" />
     </div>
   </div>
 
   <div class="values">
-    <h2>Cómo trabajamos</h2>
-    <div class="values__grid">
-      <div class="value">
+    <div appReveal>
+      <h2 data-reveal="wipe"><span class="t-light">Cómo</span> trabajamos</h2>
+    </div>
+    <div class="values__grid reveal-seq" appReveal>
+      <div class="value" data-reveal="up">
         <svg class="icon value__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
         </svg>
         <h3>Taller con experiencia</h3>
         <p>Mecánicos formados en todas las marcas que cuidan tu moto como si fuera la suya.</p>
       </div>
-      <div class="value">
+      <div class="value" data-reveal="up">
         <svg class="icon value__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
         <h3>Trato cercano</h3>
         <p>Te escuchamos antes de recomendarte nada. La moto tiene que encajar con tu día a día.</p>
       </div>
-      <div class="value">
+      <div class="value" data-reveal="up">
         <svg class="icon value__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" /><path d="M9 12l2 2 4-4" />
         </svg>

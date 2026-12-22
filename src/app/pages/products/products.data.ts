@@ -8,6 +8,8 @@ export interface Product {
   image: string;
   /** Recorte sin fondo (PNG/WebP con transparencia) para la home */
   cutout?: string;
+  /** Versión del recorte para la home, si allí la moto mira hacia el otro lado */
+  homeCutout?: string;
   cutoutAlt?: string;
   alt: string;
   badge?: string;
@@ -50,6 +52,7 @@ export const PRODUCTS: Product[] = [
     price: '11.450 €',
     image: 'img/adventure-explorer-x.webp',
     cutout: 'img/adventure-explorer-x-cutout.webp',
+    homeCutout: 'img/adventure-explorer-x-cutout-izq.webp',
     cutoutAlt: 'Moto trail negra con defensas vista de perfil',
     alt: 'Moto trail con maletas aparcada junto a una carretera de montaña',
     badge: 'Oferta',

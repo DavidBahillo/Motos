@@ -16,6 +16,7 @@ Salvo que la tabla indique otra cosa, fotografías de [Unsplash](https://unsplas
 | taller.webp | https://www.pexels.com/photo/3822843/ (Licencia Pexels) |
 | sport-r-series-600-cutout.webp | https://www.pexels.com/photo/5365737/ (Licencia Pexels, fondo eliminado con rembg) |
 | adventure-explorer-x-cutout.webp | https://www.pexels.com/photo/12993746/ (Licencia Pexels, fondo eliminado con rembg) |
+| adventure-explorer-x-cutout-izq.webp | La misma que adventure-explorer-x-cutout.webp, reflejada y con los rótulos corregidos para que se lean bien |
 | urban-city-pro-125-cutout.webp | https://www.pexels.com/photo/12142034/ (Licencia Pexels, fondo eliminado con rembg, reflejada y matrícula difuminada) |
 | naked-street-700-cutout.webp | https://www.pexels.com/photo/20674936/ (Licencia Pexels, fondo eliminado con rembg) |
 | custom-cruiser-900-cutout.webp | https://www.pexels.com/photo/10958613/ (Licencia Pexels, fondo eliminado con rembg, reflejada) |

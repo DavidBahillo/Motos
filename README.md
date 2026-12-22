@@ -104,7 +104,7 @@ Guarda las imágenes en `public/img` y escribe su ruta sin barra inicial (`img/m
 
 ## Diseño
 
-Los colores, tipografías, tamaños y espaciados están definidos como variables CSS al principio de `src/styles.css`. El tema es oscuro, con amarillo de señal como color de acento y sin esquinas redondeadas. Los textos usan Oswald y el logotipo, Barlow Condensed, ambas cargadas desde Google Fonts.
+Los colores, tipografías, tamaños y espaciados están definidos como variables CSS al principio de `src/styles.css`. El tema es oscuro, con amarillo de señal como color de acento y sin esquinas redondeadas. Toda la web usa Bricolage Grotesque (los títulos combinan pesos con la clase `t-light` para la parte fina) y el logotipo, Barlow Condensed, ambas cargadas desde Google Fonts.
 
 ## Formulario de contacto
 

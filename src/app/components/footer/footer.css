@@ -19,7 +19,9 @@
 .footer-column h4 {
   color: var(--blanco);
   font-size: var(--t-m);
-  font-weight: 600;
+  font-weight: 800;
+  -webkit-text-stroke-width: 0;
+  letter-spacing: 0;
   margin: 0 0 1rem;
 }
 
@@ -62,13 +64,13 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--asfalto-2);
-  background: var(--asfalto-2);
+  background-color: var(--asfalto-2);
   color: var(--blanco);
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.social-icons a:hover {
-  background: var(--senal);
+.social-icons a:hover,
+.social-icons a:focus-visible {
+  border-color: var(--blanco);
   color: var(--asfalto);
 }
 
@@ -96,7 +98,30 @@
 
 @media (max-width: 550px) {
   .footer-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2rem 1.5rem;
+  }
+
+  /* Marca y redes a todo el ancho; los dos menús, uno al lado del otro */
+  .brand-info,
+  .social-media {
+    grid-column: 1 / -1;
+  }
+
+  /* Enlaces con altura suficiente para el dedo */
+  .footer-column h4 {
+    margin-bottom: 0.25rem;
+  }
+
+  .social-media h4 {
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-column li {
+    margin-bottom: 0;
+  }
+
+  .footer-column ul a {
+    display: block;
+    padding: 0.65rem 0;
   }
 }

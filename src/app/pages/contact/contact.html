@@ -1,102 +1,104 @@
-<header class="container page-head">
-  <h1>Contacto</h1>
-  <p>Pregúntanos por una moto, pide cita en el taller o un presupuesto. Respondemos en el mismo día laborable.</p>
+<header class="container page-head" appReveal>
+  <h1 data-reveal="wipe">Contacto</h1>
+  <p data-reveal="left" style="--reveal-delay: 0.2s">Pregúntanos por una moto, pide cita en el taller o un presupuesto. Respondemos en el mismo día laborable.</p>
 </header>
 
 <section class="container contact">
-  <div class="contact__form panel">
-    <h2>Envíanos un mensaje</h2>
-    <form class="form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
-      <div class="field">
-        <label for="name">Nombre y apellidos</label>
-        <input
-          type="text"
-          id="name"
-          formControlName="name"
-          autocomplete="name"
-          [class.invalid]="hasError('name', 'required') || hasError('name', 'minlength')"
-        />
-        <small class="error" *ngIf="hasError('name', 'required')">Escribe tu nombre.</small>
-        <small class="error" *ngIf="hasError('name', 'minlength')">El nombre debe tener al menos 3 caracteres.</small>
-      </div>
+  <div class="contact__form" appReveal>
+    <div class="panel" data-reveal="left">
+      <h2><span class="t-light">Envíanos</span> un mensaje</h2>
+      <form class="form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+          <label for="name">Nombre y apellidos</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            autocomplete="name"
+            [class.invalid]="hasError('name', 'required') || hasError('name', 'minlength')"
+          />
+          <small class="error" *ngIf="hasError('name', 'required')">Escribe tu nombre.</small>
+          <small class="error" *ngIf="hasError('name', 'minlength')">El nombre debe tener al menos 3 caracteres.</small>
+        </div>
 
-      <div class="field">
-        <label for="email">Correo electrónico</label>
-        <input
-          type="email"
-          id="email"
-          formControlName="email"
-          autocomplete="email"
-          placeholder="nombre@correo.com"
-          [class.invalid]="hasError('email', 'required') || hasError('email', 'email')"
-        />
-        <small class="error" *ngIf="hasError('email', 'required')">Escribe tu correo para poder responderte.</small>
-        <small class="error" *ngIf="hasError('email', 'email')">Revisa el correo: falta la @ o el dominio.</small>
-      </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="nombre@correo.com"
+            [class.invalid]="hasError('email', 'required') || hasError('email', 'email')"
+          />
+          <small class="error" *ngIf="hasError('email', 'required')">Escribe tu correo para poder responderte.</small>
+          <small class="error" *ngIf="hasError('email', 'email')">Revisa el correo: falta la @ o el dominio.</small>
+        </div>
 
-      <div class="field">
-        <label for="subject">Motivo</label>
-        <select id="subject" formControlName="subject">
-          <option value="ventas">Información sobre motos</option>
-          <option value="taller">Cita en el taller</option>
-          <option value="recambios">Accesorios y recambios</option>
-          <option value="otros">Otra consulta</option>
-        </select>
-      </div>
+        <div class="field">
+          <label for="subject">Motivo</label>
+          <select id="subject" formControlName="subject">
+            <option value="ventas">Información sobre motos</option>
+            <option value="taller">Cita en el taller</option>
+            <option value="recambios">Accesorios y recambios</option>
+            <option value="otros">Otra consulta</option>
+          </select>
+        </div>
 
-      <div class="field">
-        <label for="message">Mensaje</label>
-        <textarea
-          id="message"
-          rows="5"
-          formControlName="message"
-          placeholder="Cuéntanos qué necesitas"
-          [class.invalid]="hasError('message', 'required') || hasError('message', 'minlength')"
-        ></textarea>
-        <small class="error" *ngIf="hasError('message', 'required')">Escribe tu consulta.</small>
-        <small class="error" *ngIf="hasError('message', 'minlength')">El mensaje debe tener al menos 10 caracteres.</small>
-      </div>
+        <div class="field">
+          <label for="message">Mensaje</label>
+          <textarea
+            id="message"
+            rows="5"
+            formControlName="message"
+            placeholder="Cuéntanos qué necesitas"
+            [class.invalid]="hasError('message', 'required') || hasError('message', 'minlength')"
+          ></textarea>
+          <small class="error" *ngIf="hasError('message', 'required')">Escribe tu consulta.</small>
+          <small class="error" *ngIf="hasError('message', 'minlength')">El mensaje debe tener al menos 10 caracteres.</small>
+        </div>
 
-      <button type="submit" class="btn btn--primary btn--block">Enviar mensaje</button>
-      <p class="form-feedback" *ngIf="feedbackMessage" role="status">{{ feedbackMessage }}</p>
-    </form>
+        <button type="submit" class="btn btn--primary btn--block">Enviar mensaje</button>
+        <p class="form-feedback" *ngIf="feedbackMessage" role="status">{{ feedbackMessage }}</p>
+      </form>
+    </div>
   </div>
 
-  <div class="contact__info">
-    <ul class="info">
-      <li>
+  <div class="contact__info" appReveal>
+    <ul class="info reveal-seq">
+      <li data-reveal="up">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
         <div>
           <h3>Dirección</h3>
-          <p>Camino de la Vega, 27<br />34870 Valdecarrión del Campo</p>
+          <p>Lorem ipsum dolor sit amet</p>
         </div>
       </li>
-      <li>
+      <li data-reveal="up">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
         <div>
           <h3>Teléfono</h3>
-          <p><a href="tel:+34979555018">979 555 018</a></p>
+          <p>Lorem ipsum</p>
         </div>
       </li>
-      <li>
+      <li data-reveal="up">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" /><path d="M3 7l9 6 9-6" /></svg>
         <div>
           <h3>Correo</h3>
-          <p><a href="mailto:contacto&#64;carrionmotor.es">contacto&#64;carrionmotor.es</a></p>
+          <p>Lorem ipsum dolor</p>
         </div>
       </li>
-      <li>
+      <li data-reveal="up">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
         <div>
           <h3>Horario</h3>
-          <p>Lunes a viernes, 9:00–14:00 y 16:00–20:00<br />Sábados, 10:00–13:30</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing</p>
         </div>
       </li>
     </ul>
 
-    <div class="map">
+    <div class="map" data-reveal="right">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title">
-        <title id="map-title">Plano de situación: Camino de la Vega, 27, junto al río</title>
+        <title id="map-title">Plano de situación de Carrión Motor</title>
         <rect width="400" height="300" class="map__ground" />
         <!-- Manzanas -->
         <g class="map__block">
@@ -115,7 +117,7 @@
           <path d="M250 0 V240" />
         </g>
         <path class="map__main" d="M0 130 H400" />
-        <text x="24" y="122" class="map__label">Camino de la Vega</text>
+        <text x="158" y="122" class="map__label">Lorem ipsum</text>
         <text x="300" y="282" class="map__label map__label--river">Río</text>
         <!-- Ubicación -->
         <g transform="translate(300 130)">
@@ -123,8 +125,8 @@
           <path class="map__pin" d="M0 0c-9-12-14-19-14-26a14 14 0 0 1 28 0c0 7-5 14-14 26z" />
           <circle cy="-26" r="5" class="map__pin-dot" />
         </g>
-        <rect x="262" y="146" width="116" height="26" class="map__tag" />
-        <text x="320" y="164" text-anchor="middle" class="map__tag-text">Carrión Motor</text>
+        <rect x="252" y="146" width="96" height="26" class="map__tag" />
+        <text x="300" y="164" text-anchor="middle" class="map__tag-text">Carrión Motor</text>
       </svg>
     </div>
   </div>

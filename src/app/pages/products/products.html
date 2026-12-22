@@ -1,12 +1,12 @@
-<header class="container page-head">
-  <h1>Nuestras motos</h1>
-  <p>Cinco modelos en exposición en nuestra tienda. Puedes reservar una prueba desde la ficha de cada moto.</p>
+<header class="container page-head" appReveal>
+  <h1 data-reveal="wipe"><span class="t-light">Nuestras</span> motos</h1>
+  <p data-reveal="left" style="--reveal-delay: 0.2s">Cinco modelos en exposición en nuestra tienda. Puedes reservar una prueba desde la ficha de cada moto.</p>
 </header>
 
 <section class="container products">
   <div class="products-grid">
     @for (product of products; track product.id) {
-      <app-product-card [product]="product" />
+      <app-product-card [product]="product" [style.--reveal-base.s]="($index % 3) * 0.18" />
     }
   </div>
 </section>

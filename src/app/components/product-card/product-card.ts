@@ -1,32 +1,35 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ModelName } from '../model-name/model-name';
+import { Reveal } from '../../directives/reveal';
 import { Product } from '../../pages/products/products.data';
 
 /**
  * Tarjeta de moto del catálogo: la moto recortada (sin fondo) queda medio
  * metida en el bloque de información, sin caja alrededor de la imagen.
+ * Al verse, sube el bloque de información y la moto entra rodando encima.
  */
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink],
+  imports: [RouterLink, ModelName, Reveal],
   template: `
     @let p = product();
-    <article class="card">
-      <div class="card__media">
+    <article class="card" appReveal>
+      <div class="card__media" data-reveal="left">
         <img
           [src]="p.cutout ?? p.image"
           [alt]="p.cutoutAlt ?? p.alt"
           loading="lazy"
         />
       </div>
-      <div class="card__body">
+      <div class="card__body" data-reveal="up">
         <p class="card__type">
           {{ p.category }}
           @if (p.badge) {
             <span class="badge">{{ p.badge }}</span>
           }
         </p>
-        <h3 class="card__name">{{ p.name }}</h3>
+        <h3 class="card__name"><app-model-name [name]="p.name" /></h3>
         <p class="card__desc">{{ p.description }}</p>
         <div class="card__foot">
           <span class="card__price">{{ p.price }}</span>
@@ -50,14 +53,13 @@ import { Product } from '../../pages/products/products.data';
       cursor: pointer;
     }
     /* El enlace de «Ver más» se extiende a toda la tarjeta: se pinche donde se pinche, abre la ficha */
+    .card__link { padding: 0 1.1rem; }
     .card__link::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 2;
     }
-    .card:hover .card__link { background: var(--senal-hover); }
-    .card:hover .btn__arrow--right { transform: translateX(4px); }
     /* La moto se apoya sobre el bloque de información y se mete en él */
     .card__media {
       position: relative;
@@ -68,6 +70,8 @@ import { Product } from '../../pages/products/products.data';
       height: 220px;
       margin-bottom: -5.5rem;
       padding: 0 1.25rem;
+      --reveal-x: 220px;
+      --reveal-delay: 0.3s;
     }
     .card__media img {
       max-width: 100%;
@@ -90,7 +94,7 @@ import { Product } from '../../pages/products/products.data';
       gap: 0.6rem;
       margin: 0 0 0.25rem;
       color: var(--senal);
-      font-family: var(--font-display);
+      font-family: var(--font);
       font-size: var(--t-s);
       font-weight: 500;
       letter-spacing: 0.1em;
@@ -99,7 +103,7 @@ import { Product } from '../../pages/products/products.data';
     .card__name {
       margin: 0 0 0.5rem;
       font-size: var(--t-l);
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.05;
       text-transform: uppercase;
     }
@@ -108,16 +112,22 @@ import { Product } from '../../pages/products/products.data';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border);
     }
     .card__price {
-      font-family: var(--font-display);
+      font-family: var(--font);
       font-size: var(--t-xl);
-      font-weight: 700;
+      font-weight: 800;
+      font-stretch: 85%;
+      white-space: nowrap;
       font-variant-numeric: tabular-nums;
       color: var(--text);
+    }
+    @media (max-width: 360px) {
+      .card__body { padding-left: 1rem; padding-right: 1rem; }
+      .card__price { font-size: 1.7rem; }
     }
   `,
 })

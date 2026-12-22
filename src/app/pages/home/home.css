@@ -11,6 +11,7 @@
    - El título empieza a la altura del cuello del motorista (30,1% de la
      foto, --hero-neck). */
 .hero {
+  --hero-title: clamp(3rem, 6.4vw, 5.75rem);
   --hero-img-h: 125cqh;
   --hero-img-top: calc(50cqh - 0.526 * var(--hero-img-h));
   --hero-neck: calc(var(--hero-img-top) + 0.301 * var(--hero-img-h));
@@ -59,50 +60,57 @@
   position: relative;
   z-index: 1;
   /* La parte alta de las mayúsculas del título coincide con el cuello */
-  padding-top: calc(var(--hero-neck) - 0.12 * clamp(2.5rem, 5vw, 4.5rem));
+  padding-top: calc(var(--hero-neck) - 0.12 * var(--hero-title));
   padding-bottom: 1.5rem;
 }
 
 .hero__title {
-  max-width: 15ch;
   margin: 0;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-size: var(--hero-title);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  /* Corte óptico fijo: las dos líneas guardan la misma proporción en cualquier pantalla */
+  font-variation-settings: 'opsz' 96;
+  white-space: nowrap;
   text-transform: uppercase;
-  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --reveal-time: 1.2s;
+}
+
+/* Segunda línea: más fina y a la medida justa para igualar el ancho de la primera */
+.hero__title-sub {
+  display: block;
+  margin-top: 0.12em;
+  font-size: 0.704em;
+  letter-spacing: -0.01em;
 }
 
 /* Línea discontinua de carretera, la misma del logotipo */
 .hero__road {
   display: block;
-  width: min(420px, 70%);
+  /* El titular mide 5,91 veces su cuerpo; se suma el hueco tras el último trazo */
+  width: calc(5.91 * var(--hero-title) + 22px);
+  max-width: 100%;
   height: 6px;
   margin: 1.25rem 0;
-  background: repeating-linear-gradient(90deg, var(--senal) 0 36px, transparent 36px 58px);
+  background: var(--road);
   transform-origin: left;
-  animation: road-in 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: road-in 0.9s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .hero__lead {
   max-width: 36ch;
   margin: 0 0 1.75rem;
   font-size: var(--t-m);
-  color: var(--text-muted);
+  color: var(--hormigon);
+  --reveal-delay: 0.8s;
 }
 
 .hero__actions {
+  --reveal-delay: 1s;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
 }
 
 @keyframes road-in {
@@ -121,6 +129,7 @@
 .services__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  --reveal-base: 0.5s;
 }
 
 .service {
@@ -150,9 +159,12 @@
 
 .service strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--t-l);
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: 88%;
+  -webkit-text-stroke: var(--title-stroke) currentColor;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 
@@ -165,20 +177,20 @@
 /* Título de sección grande, en mayúsculas */
 .section-head .home-title {
   margin: 0;
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  font-weight: 700;
+  font-size: clamp(2.5rem, 13vw, 10rem);
+  font-weight: 500;
+  -webkit-text-stroke-width: 0;
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
+  --reveal-time: 1.1s;
   text-transform: uppercase;
-}
-
-.section-head .home-title + p {
-  margin-top: 0.85rem;
-  font-size: var(--t-m);
 }
 
 .section-head .home-title span {
   color: var(--senal);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  -webkit-text-stroke: var(--title-stroke) currentColor;
 }
 
 .showcase {
@@ -192,6 +204,7 @@
   grid-template-columns: 1.25fr 1fr;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
+  --reveal-time: 1.2s;
 }
 
 /* Segunda (y alternas): imagen a la derecha, textos a la izquierda */
@@ -209,6 +222,13 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 3 / 2;
+  /* La moto entra rodando desde fuera de la pantalla */
+  --reveal-x: 60vw;
+}
+
+.showcase__text {
+  --reveal-x: 40vw;
+  --reveal-delay: 0.2s;
 }
 
 .showcase__media img {
@@ -226,7 +246,7 @@
   gap: 0.75rem;
   margin: 0 0 0.5rem;
   color: var(--senal);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--t-m);
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -236,7 +256,7 @@
 .showcase__name {
   margin: 0 0 1rem;
   font-size: clamp(2rem, 3.6vw, 3.25rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.02;
   text-transform: uppercase;
 }
@@ -257,10 +277,42 @@
 
 .showcase__price {
   color: var(--text);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--t-2xl);
-  font-weight: 700;
+  font-weight: 800;
+  font-stretch: 85%;
   font-variant-numeric: tabular-nums;
+}
+
+/* Cierre de la sección: texto, carretera y botón al catálogo en una línea */
+.showcase__more {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.showcase__more-text {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: clamp(var(--t-l), 2.6vw, var(--t-xl));
+  font-weight: 800;
+  font-stretch: 88%;
+  -webkit-text-stroke: var(--title-stroke) currentColor;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.showcase__road {
+  flex: 1;
+  height: 6px;
+  background: var(--road);
+  --reveal-time: 1.2s;
+  --reveal-delay: 0.3s;
+}
+
+.showcase__more .btn {
+  --reveal-delay: 0.9s;
 }
 
 /* --- Taller -------------------------------------------------------------- */
@@ -275,14 +327,17 @@
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
+  --reveal-time: 1.2s;
+  --reveal-x: 40vw;
 }
 
-.workshop__media {
+.workshop__text {
+  --reveal-delay: 0.2s;
 }
 
 .workshop__text h2 {
   font-size: clamp(var(--t-xl), 4vw, var(--t-2xl));
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .workshop__text p {
@@ -316,9 +371,41 @@
   }
 }
 
+/* Móvil en horizontal: el texto no llega a la moto */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero__lead {
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
 @media (max-width: 700px) {
-  /* En móvil la foto va entera arriba y el texto debajo */
+  /* En dos líneas: «Tu próxima» llena el ancho */
+  .section-head .home-title {
+    font-size: 18.5vw;
+  }
+
+  .showcase__more {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .showcase__road {
+    flex: none;
+  }
+
+}
+
+/* En móvil y tablet vertical la foto va entera arriba y el texto debajo */
+@media (max-width: 700px), (max-width: 900px) and (orientation: portrait) {
   .hero {
+    /* El titular ocupa todo el ancho del contenido */
+    --hero-title: min((100vw - 2.5rem) / 5.95, 5.75rem);
     flex-direction: column;
     align-items: stretch;
     container-type: normal;

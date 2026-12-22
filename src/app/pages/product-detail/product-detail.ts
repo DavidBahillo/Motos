@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ModelName } from '../../components/model-name/model-name';
+import { Reveal } from '../../directives/reveal';
 import { Product, PRODUCTS } from '../products/products.data';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterModule],
+  imports: [RouterModule, ModelName, Reveal],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })

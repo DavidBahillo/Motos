@@ -8,10 +8,10 @@
     <!-- Primer vistazo: moto a la izquierda, nombre, características y precio a la derecha -->
     <div class="detail__top">
       <!-- Escenario: la misma moto recortada que en el catálogo, sobre la carretera -->
-      <div class="stage">
-        <span class="stage__ghost" aria-hidden="true">{{ p.category }}</span>
+      <div class="stage" appReveal>
         <img
           class="stage__bike"
+          data-reveal="left"
           [src]="p.cutout ?? p.image"
           [alt]="p.cutoutAlt ?? p.alt"
           width="1400"
@@ -22,35 +22,35 @@
         </span>
       </div>
 
-      <div class="detail__info">
-        <p class="detail__type">
+      <div class="detail__info" appReveal>
+        <p class="detail__type" data-reveal="right">
           {{ p.category }}
           @if (p.badge) {
             <span class="badge">{{ p.badge }}</span>
           }
         </p>
-        <h1>{{ p.name }}</h1>
+        <h1 data-reveal="right"><app-model-name [name]="p.name" /></h1>
 
         <dl class="specs">
-          <div class="spec">
+          <div class="spec" data-reveal="up">
             <dt>Motor</dt>
             <dd>{{ p.engine }}</dd>
           </div>
-          <div class="spec">
+          <div class="spec" data-reveal="up">
             <dt>Potencia</dt>
             <dd>{{ p.power }}</dd>
           </div>
-          <div class="spec">
+          <div class="spec" data-reveal="up">
             <dt>Peso</dt>
             <dd>{{ p.weight }}</dd>
           </div>
-          <div class="spec">
+          <div class="spec" data-reveal="up">
             <dt>Altura de asiento</dt>
             <dd>{{ p.seatHeight }}</dd>
           </div>
         </dl>
 
-        <div class="buy">
+        <div class="buy" data-reveal="up">
           <div class="buy__price">
             <span>Precio al contado</span>
             <strong>{{ p.price }}</strong>
@@ -68,9 +68,9 @@
     </div>
 
     <!-- Descripción -->
-    <div class="detail__about">
-      <h2>Sobre esta moto</h2>
-      <div class="detail__about-text">
+    <div class="detail__about" appReveal>
+      <h2 data-reveal="left"><span class="t-light">Sobre</span> esta moto</h2>
+      <div class="detail__about-text" data-reveal="right">
         <p class="detail__lead">{{ p.description }}</p>
         <p class="detail__desc">{{ p.longDescription }}</p>
       </div>
